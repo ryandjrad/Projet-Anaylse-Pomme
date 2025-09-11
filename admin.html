@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AppleAnalyzer - Admin</title>
+    <link rel="stylesheet" href="css/style-pro.css" />
+  </head>
+  <body>
+    <div class="container" style="padding: 24px">
+      <h1>👑 Panneau d'administration</h1>
+      <p id="adminInfo">Chargement...</p>
+
+      <div class="page-header" style="margin-top: 16px">
+        <h2>Contrôles utilisateur</h2>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Plan</label>
+        <select id="planSelect" class="form-input" style="max-width: 260px">
+          <option value="free">Free</option>
+          <option value="free_trial">Free Trial</option>
+          <option value="pro">Pro</option>
+          <option value="enterprise">Enterprise</option>
+        </select>
+      </div>
+      <button id="applyPlanBtn" class="btn btn-primary">
+        Appliquer le plan
+      </button>
+      <button
+        id="resetUsageBtn"
+        class="btn btn-secondary"
+        style="margin-left: 8px"
+      >
+        Réinitialiser l'usage
+      </button>
+
+      <div class="page-header" style="margin-top: 24px">
+        <h2>Infos abonnement</h2>
+      </div>
+      <pre
+        id="subscriptionDump"
+        style="
+          background: #0f172a;
+          color: #e2e8f0;
+          padding: 12px;
+          border-radius: 8px;
+          overflow: auto;
+        "
+      ></pre>
+
+      <div style="margin-top: 24px">
+        <a class="btn" href="index-pro.html">↩ Retour Pro</a>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/auth-manager.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        await authManager.init();
+        if (
+          !authManager.isAuthenticated() ||
+          !authManager.hasPermission("admin_panel")
+        ) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        const user = authManager.getCurrentUser();
+        const adminInfo = document.getElementById("adminInfo");
+        adminInfo.textContent = `Connecté en tant que ${user.name} (${user.email})`;
+
+        const planSelect = document.getElementById("planSelect");
+        planSelect.value = user.subscription.plan;
+
+        const dump = () => {
+          const data = {
+            userType: user.userType,
+            subscription: user.subscription,
+          };
+          document.getElementById("subscriptionDump").textContent =
+            JSON.stringify(data, null, 2);
+        };
+        dump();
+
+        document
+          .getElementById("applyPlanBtn")
+          .addEventListener("click", async () => {
+            const plan = planSelect.value;
+            try {
+              await authManager.setPlan(plan);
+              authManager.showError("Plan mis à jour");
+              dump();
+            } catch (e) {
+              alert(e.message);
+            }
+          });
+
+        document
+          .getElementById("resetUsageBtn")
+          .addEventListener("click", async () => {
+            try {
+              await authManager.resetUsage();
+              authManager.showError("Usage réinitialisé");
+              dump();
+            } catch (e) {
+              alert(e.message);
+            }
+          });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "AppleAnalyzer Pro",
+  "short_name": "AppleAnalyzer",
+  "description": "Analyse avancée de pommes avec IA, offline et PWA",
+  "start_url": "/index-pro.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2c5282",
+  "icons": [
+    { "src": "/favicon-32x32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/favicon-16x16.png", "sizes": "16x16", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
