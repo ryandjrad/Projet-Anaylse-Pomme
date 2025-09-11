@@ -86,19 +86,19 @@ $user = $_SESSION["user"];
         <div class="user-menu" data-auth="true">
           <div class="user-info">
             <?php if($user) :?>
-              <span class="user-name" data-user="name"><?= $user["firstName"] . " " . $user["lastName"]; ?></span>
+              <span class="user-name"><?= $user["firstName"] . " " . $user["lastName"]; ?></span>
               <span class="user-plan" data-plan="name"><?= $user["subscription"]["label"]?></span>
             <?php else: ?>
-              <span class="user-name" data-user="name">Utilisateur</span>
+              <span class="user-name">Utilisateur</span>
               <span class="user-plan" data-plan="name">Gratuit</span>
             <?php endif?>
           </div>
           <div class="user-dropdown">
             <button class="user-avatar" onclick="toggleUserMenu()">
               <?php if($user) :?>
-                <span data-user="name"><?= $user["firstName"][0] . $user["lastName"][0]; ?></span>
+                <span><?= $user["firstName"][0] . $user["lastName"][0]; ?></span>
               <?php else: ?>
-                <span data-user="name">U</span>
+                <span>U</span>
               <?php endif?>
             </button>
             <div class="dropdown-menu" id="userDropdown">
@@ -702,7 +702,7 @@ $user = $_SESSION["user"];
     <!-- Scripts -->
     <script type="module">
       import "./js/enhanced-storage.js";
-      // import "./js/auth-manager.js";
+      import "./js/auth-manager.js";
       import "./js/ai-engine.js";
       import "./js/advanced-apple-analyzer.js";
       import "./js/batch-analyzer.js";
