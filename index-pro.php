@@ -87,10 +87,10 @@ $user = $_SESSION["user"];
           <div class="user-info">
             <?php if($user) :?>
               <span class="user-name"><?= $user["firstName"] . " " . $user["lastName"]; ?></span>
-              <span class="user-plan" data-plan="name"><?= $user["subscription"]["label"]?></span>
+              <span class="user-plan"><?= $user["subscription"]["label"]?></span>
             <?php else: ?>
               <span class="user-name">Utilisateur</span>
-              <span class="user-plan" data-plan="name">Gratuit</span>
+              <span class="user-plan">Gratuit</span>
             <?php endif?>
           </div>
           <div class="user-dropdown">
