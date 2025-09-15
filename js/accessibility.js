@@ -421,31 +421,9 @@ class AccessibilityManager {
 
   // Configuration du contraste des couleurs
   setupColorContrast() {
-    // Vérifier et ajuster les contrastes
-    this.checkColorContrast();
 
     // Mode sombre pour améliorer le contraste
     this.setupDarkModeToggle();
-  }
-
-  // Vérifier le contraste des couleurs
-  checkColorContrast() {
-    const elements = document.querySelectorAll(
-      "button, a, input, select, textarea"
-    );
-
-    elements.forEach((element) => {
-      const style = window.getComputedStyle(element);
-      const backgroundColor = this.getBackgroundColor(element);
-      const textColor = style.color;
-
-      const contrast = this.calculateContrast(backgroundColor, textColor);
-
-      if (contrast < 4.5) {
-        console.warn("Contraste insuffisant:", element, contrast);
-        element.style.border = "2px solid #ff0000";
-      }
-    });
   }
 
   // Obtenir la couleur de fond d'un élément
